@@ -1,10 +1,10 @@
 #!/bin/bash
-# Builds Sova, puts it in ~/Applications, starts the guard, and (once) allows
+# Builds Sova, puts it in /Applications, starts the guard, and (once) allows
 # exactly two pmset commands without a password. Safe to run again.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
-APP="$HOME/Applications/Sova.app"
+APP="/Applications/Sova.app"
 SUPPORT="$HOME/Library/Application Support/Sova"
 LABEL=com.ungurenko.sova.guard
 AGENT="$HOME/Library/LaunchAgents/$LABEL.plist"
@@ -30,7 +30,7 @@ for _ in $(seq 50); do pgrep -qx Sova || break; sleep 0.2; done
 if pgrep -qx Sova; then echo "Sova не закрылась за 10 секунд, останавливаюсь." >&2; exit 1; fi
 
 # 3. Program, guard script, guard schedule.
-mkdir -p "$HOME/Applications" "$SUPPORT" "$HOME/Library/LaunchAgents" "$HOME/Library/Logs"
+mkdir -p "$SUPPORT" "$HOME/Library/LaunchAgents" "$HOME/Library/Logs"
 rm -rf "$APP"
 cp -R dist/Sova.app "$APP"
 install -m 0755 scripts/guard.sh "$SUPPORT/guard.sh"
